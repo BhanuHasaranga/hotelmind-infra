@@ -267,7 +267,7 @@ services:
         condition: service_healthy
     networks:
       - hotelmind
-    mem_limit: 320m
+    mem_limit: 448m
     restart: unless-stopped
     logging: *default-logging
 
