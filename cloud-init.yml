@@ -1,0 +1,68 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+
+users:
+  - name: deploy
+    groups: [docker, sudo]
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    ssh_authorized_keys:
+      - REPLACE_WITH_YOUR_SSH_PUBLIC_KEY
+
+packages:
+  - git
+  - nginx
+  - certbot
+  - python3-certbot-nginx
+  - fail2ban
+  - ufw
+  - apache2-utils
+  - jq
+  - curl
+  - ca-certificates
+  - gnupg
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-hardening.conf
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin no
+      KbdInteractiveAuthentication no
+      X11Forwarding no
+      MaxAuthTries 3
+  - path: /etc/fail2ban/jail.local
+    content: |
+      [sshd]
+      enabled = true
+      maxretry = 4
+      bantime = 3600
+
+      [nginx-limit-req]
+      enabled = true
+      filter = nginx-limit-req
+      logpath = /var/log/nginx/error.log
+      maxretry = 10
+      bantime = 3600
+
+runcmd:
+  - curl -fsSL https://get.docker.com | sh
+  - usermod -aG docker deploy
+  - systemctl enable docker
+  - systemctl restart docker
+
+  - ufw default deny incoming
+  - ufw default allow outgoing
+  - ufw allow OpenSSH
+  - ufw allow 80/tcp
+  - ufw allow 443/tcp
+  - ufw --force enable
+
+  - systemctl restart sshd
+  - systemctl enable fail2ban
+  - systemctl restart fail2ban
+  - systemctl enable nginx
+
+  - mkdir -p /opt/hotelmind
+  - chown deploy:deploy /opt/hotelmind
+  - mkdir -p /var/www/certbot
