@@ -8,7 +8,7 @@ users:
     shell: /bin/bash
     sudo: ['ALL=(ALL) NOPASSWD:ALL']
     ssh_authorized_keys:
-      - REPLACE_WITH_YOUR_SSH_PUBLIC_KEY
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPycdYKKEogKjaMgAkuqmTc3h4yMd8XPtwCeCkfE7cvK personal
 
 packages:
   - git
