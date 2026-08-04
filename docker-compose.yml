@@ -122,6 +122,8 @@ services:
     build:
       context: ../hotelmind-backend
       dockerfile: Dockerfile
+    ports:
+      - "9100:9100"
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-hotelmind}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hotelmind_secret}
