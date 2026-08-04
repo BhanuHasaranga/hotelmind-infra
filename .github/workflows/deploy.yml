@@ -2,7 +2,7 @@ name: Deploy full stack to droplet
 
 on:
   push:
-    branches: [master]
+    branches: [main]
 
 jobs:
   deploy:
