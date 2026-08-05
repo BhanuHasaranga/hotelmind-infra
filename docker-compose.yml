@@ -247,7 +247,7 @@ services:
       - mlflow
     networks:
       - hotelmind
-    mem_limit: 384m
+    mem_limit: 1536m
     restart: unless-stopped
     logging: *default-logging
 
