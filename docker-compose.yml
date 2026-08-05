@@ -179,6 +179,7 @@ services:
       KAFKA_CONSUMER_GROUP_PREFIX: ${KAFKA_CONSUMER_GROUP_PREFIX:-hotelmind}
       KAFKA_CLIENT_ID: ${KAFKA_CLIENT_ID:-hotelmind-backend}
       CORS_ORIGINS: ${CORS_ORIGINS:-["https://hotelmind.bhanuhasaranga.com"]}
+      ML_BASE_URL: http://ml-backend:8000
     depends_on:
       postgres:
         condition: service_healthy
@@ -186,6 +187,8 @@ services:
         condition: service_healthy
       kafka:
         condition: service_healthy
+      ml-backend:
+        condition: service_started
     networks:
       - hotelmind
     command: >
