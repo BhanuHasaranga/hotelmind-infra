@@ -237,10 +237,17 @@ services:
     environment:
       MLFLOW_TRACKING_URI: http://mlflow:5000
       MLFLOW_BACKEND_STORE_URI: postgresql://mlflow:${MLFLOW_DB_PASSWORD}@mlflow-db:5432/mlflow
-      # No LLM host is deployed for this portfolio demo; disabling the
-      # provider makes RAG queries fall back to retrieval-only answers
-      # instead of hanging/erroring trying to reach a nonexistent Ollama.
-      LLM_PROVIDER: disabled
+      # Local dev runs the full real RAG pipeline including a generated
+      # (non-fallback) answer: Ollama runs natively on the host (better
+      # perf/GPU access than in a container) and is reached via Docker
+      # Desktop's host.docker.internal gateway. The live/prod compose
+      # (server-only, not this file) instead sets LLM_PROVIDER: disabled —
+      # see ML_SERVER_ISSUES.md for why (no GPU on the droplet).
+      LLM_PROVIDER: ollama
+      LLM_MODEL: ${OLLAMA_MODEL:-llama3.1}
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ../hotelmind-ml/models:/app/models
       - ../hotelmind-ml/reports:/app/reports
