@@ -432,7 +432,9 @@ services:
       interval: 30s
       timeout: 10s
       retries: 5
-    mem_limit: 512m
+    # LocalExecutor runs training tasks inside the scheduler process; Prophet
+    # fits need well over the previous 512m and were being OOM-killed (SIGKILL).
+    mem_limit: 2g
     restart: unless-stopped
 
   # ── Observability ────────────────────────────────────────────────────────
