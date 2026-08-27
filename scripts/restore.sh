@@ -10,7 +10,7 @@ ENV_FILE="$SCRIPT_DIR/../.env"
 # shellcheck disable=SC1090
 set -a; source "$ENV_FILE"; set +a
 
-echo "Restoring $FILE into ${POSTGRES_DB} — this will overwrite existing data."
+echo "Restoring $FILE into ${POSTGRES_DB} - this will overwrite existing data."
 read -rp "Type 'yes' to continue: " CONFIRM
 [ "$CONFIRM" = "yes" ] || { echo "Aborted."; exit 1; }
 

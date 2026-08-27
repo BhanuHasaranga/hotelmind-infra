@@ -244,7 +244,7 @@ services:
       # (non-fallback) answer: Ollama runs natively on the host (better
       # perf/GPU access than in a container) and is reached via Docker
       # Desktop's host.docker.internal gateway. The live/prod compose
-      # (server-only, not this file) instead sets LLM_PROVIDER: disabled —
+      # (server-only, not this file) instead sets LLM_PROVIDER: disabled -
       # see ML_SERVER_ISSUES.md for why (no GPU on the droplet).
       LLM_PROVIDER: ollama
       LLM_MODEL: ${OLLAMA_MODEL:-llama3.1}
